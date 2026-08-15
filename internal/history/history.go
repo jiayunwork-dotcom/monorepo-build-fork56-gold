@@ -173,7 +173,7 @@ func (h *HistoryManager) GetMedianBuildTime(pkgName string, recentCount int) (in
 	n := len(durations)
 	var median int
 	if n%2 == 0 {
-		median = durations[n/2]
+		median = (durations[n/2-1] + durations[n/2]) / 2
 	} else {
 		median = durations[n/2]
 	}
